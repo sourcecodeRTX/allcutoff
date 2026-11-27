@@ -581,34 +581,38 @@ const extraSchema = [faqSchema, itemListSchema];
 >
 
   <!-- ══════════════════════ HERO ══════════════════════ -->
-  <!-- No `overflow-hidden`: it was only ever there to clip the old mesh-gradient
-       bloom, and global.css has replaced that with a flat `inset-0` wash on the
-       glow div itself, which cannot bleed. Leaving it in clipped the search
-       dropdown, which is absolutely positioned below the fold of this box. -->
-  <section class="relative border-b border-slate-200 bg-slate-50 py-12 sm:py-16 lg:py-20">
-    <div class="pointer-events-none absolute inset-0 mesh-gradient-glow opacity-70" aria-hidden="true"></div>
+  <!-- No `overflow-hidden`: leaving it off ensures the absolutely-positioned
+       search dropdown can extend below the hero container cleanly. -->
+  <section class="relative border-b border-slate-200/90 bg-gradient-to-b from-blue-100/55 via-slate-100/70 to-slate-100/90 py-12 sm:py-16 lg:py-20">
+    <div
+      class="pointer-events-none absolute inset-x-0 top-0 h-72 bg-[radial-gradient(ellipse_at_top,rgba(37,99,235,0.08),transparent_70%)]"
+      aria-hidden="true"
+    ></div>
 
     <div class="relative mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
       <!-- ── Centered Hero Header Block ──────────────────────────── -->
       <div class="mx-auto max-w-4xl text-center">
-        <h1 class="text-[1.85rem] font-bold leading-[1.2] tracking-tight text-slate-900 sm:text-[2.25rem] lg:text-[2.65rem]">
+        <div class="inline-flex items-center gap-2 rounded-full border border-blue-200/80 bg-blue-50/90 px-3.5 py-1.5 text-xs font-semibold text-blue-700 shadow-2xs">
+          <svg class="h-4 w-4 text-blue-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+            <path d="M6 12v5c3 3 9 3 12 0v-5" />
+          </svg>
+          <span>Entrance &amp; Academic Calculators</span>
+        </div>
+
+        <h1 class="mt-5 text-[1.85rem] font-bold leading-[1.16] tracking-tight text-slate-900 sm:text-[2.35rem] lg:text-[2.75rem]">
           {heroHeadline}
         </h1>
 
-        <div class="mx-auto mt-4 max-w-2xl space-y-2.5 text-base leading-relaxed text-slate-600 sm:text-lg">
-          <p>
-            A cut off calculator turns the raw marks on your Class 12 board marksheet and entrance scorecards into the single merit figure your counselling authority actually ranks on.
-          </p>
-          <p>
-            This free online tool applies the verified official rules for <strong class="font-semibold text-slate-900">TNEA, KCET, NEET UG, EAPCET, TNAU, KEAM, GUJCET, MHT CET and DU CUET</strong>: adjust your scores below to compute your merit score instantly with official tie-breaker guidelines.
-          </p>
-        </div>
+        <p class="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
+          Calculate your admission merit score, cutoff, and index mark using the published rules for major engineering, medical, agriculture, and university entrance exams.
+        </p>
 
         <!-- Hero search bar with instant results -->
-        <div class="relative mx-auto mt-7 max-w-xl text-left">
+        <div class="relative mx-auto mt-8 max-w-2xl text-left">
           <label for="hero-search-input" class="sr-only">Search calculators by exam, course or state</label>
-          <div class="flex items-center rounded-xl border border-slate-200 bg-white p-1.5 shadow-sm focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-100">
-            <span class="pl-2.5 text-slate-500" aria-hidden="true">
+          <div class="flex items-center gap-2 rounded-2xl border border-slate-200/90 bg-white p-1.5 shadow-md shadow-slate-900/5 transition-shadow focus-within:border-blue-500 focus-within:ring-4 focus-within:ring-blue-100/80 sm:rounded-full sm:p-2 sm:pl-4">
+            <span class="pl-2 text-slate-400 sm:pl-0" aria-hidden="true">
               <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="11" cy="11" r="8"></circle>
                 <path d="m21 21-4.3-4.3"></path>
@@ -620,21 +624,13 @@ const extraSchema = [faqSchema, itemListSchema];
               aria-expanded="false"
               aria-controls="hero-search-dropdown"
               autocomplete="off"
-              placeholder="Search TNEA, KCET, NEET, B.Pharm, Tamil Nadu…"
-              class="min-h-11 w-full min-w-0 border-none bg-transparent px-3 py-2 text-sm text-slate-900 placeholder-slate-500 outline-none"
+              placeholder="Search TNEA, KCET, NEET, B.Pharm, Tamil Nadu..."
+              class="min-h-11 w-full min-w-0 border-none bg-transparent px-2 py-2 text-sm text-slate-900 placeholder-slate-500 outline-none sm:text-[0.9375rem]"
             />
-            <button
-              id="hero-search-open-directory"
-              type="button"
-              aria-label="Open the full calculator directory search"
-              class="stepper-btn focus-ring mr-1.5 text-slate-500 hover:text-blue-800"
+            <a
+              href="#calculators"
+              class="focus-ring inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-blue-600 px-3.5 py-2 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-blue-700 sm:rounded-full sm:px-5"
             >
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="11" cy="11" r="8"></circle>
-                <path d="m21 21-4.3-4.3"></path>
-              </svg>
-            </button>
-            <a href="#calculators" class="btn-accent focus-ring min-h-11 min-w-11 shrink-0 justify-center px-2 sm:min-w-0 sm:px-4 sm:text-xs">
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4 sm:hidden" aria-hidden="true">
                 <rect x="3" y="3" width="7" height="7" rx="1"></rect>
                 <rect x="14" y="3" width="7" height="7" rx="1"></rect>
@@ -642,29 +638,72 @@ const extraSchema = [faqSchema, itemListSchema];
                 <rect x="14" y="14" width="7" height="7" rx="1"></rect>
               </svg>
               <span class="sr-only sm:not-sr-only">All Calculators</span>
+              <svg class="hidden h-4 w-4 sm:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
             </a>
           </div>
 
           <div
             id="hero-search-dropdown"
-            class="absolute left-0 right-0 top-full z-50 mt-2 hidden max-h-80 overflow-y-auto rounded-xl border border-slate-200 bg-white p-1.5 shadow-xl"
+            class="absolute left-0 right-0 top-full z-50 mt-2 hidden max-h-80 overflow-y-auto rounded-2xl border border-slate-200 bg-white p-1.5 shadow-xl"
           ></div>
         </div>
 
-
-        <!-- Problem 3: Balanced 4-column card grid bridging hero title & calculator island -->
-        <dl class="mx-auto mt-8 grid max-w-3xl grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
-          {[
-            { k: `${CALCULATORS.length}`, v: 'calculators' },
-            { k: `${AUTHORITY_COUNT}`, v: 'authorities' },
-            { k: `${STATE_COUNT}`, v: 'states & regions' },
-            { k: '0', v: 'sign-ups required' }
-          ].map((stat) => (
-            <div class="flex min-w-0 flex-col items-center justify-center rounded-xl border border-slate-200/90 bg-white p-3.5 text-center shadow-xs transition-all hover:border-slate-300 hover:shadow-sm">
-              <dt class="text-2xl font-bold tabular-nums tracking-tight text-slate-900 sm:text-3xl">{stat.k}</dt>
-              <dd class="mt-1 text-xs font-medium leading-snug text-slate-600">{stat.v}</dd>
+        <!-- Compact trust/utility row -->
+        <dl class="mx-auto mt-9 grid max-w-3xl grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-5">
+          <div class="flex items-center justify-start gap-3 rounded-xl px-2 py-1.5 text-left sm:justify-center">
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-blue-100 bg-blue-50 text-blue-600" aria-hidden="true">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="2" width="16" height="20" rx="2" />
+                <line x1="8" x2="16" y1="6" y2="6" />
+                <path d="M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01" />
+              </svg>
+            </span>
+            <div class="min-w-0">
+              <dt class="text-lg font-bold leading-tight tabular-nums text-slate-900">{CALCULATORS.length}</dt>
+              <dd class="text-xs font-medium text-slate-600">Calculators</dd>
             </div>
-          ))}
+          </div>
+
+          <div class="flex items-center justify-start gap-3 rounded-xl px-2 py-1.5 text-left sm:justify-center">
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-violet-100 bg-violet-50 text-violet-600" aria-hidden="true">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 21h18" />
+                <path d="M5 21V7l7-4 7 4v14" />
+                <path d="M9 21v-6h6v6" />
+              </svg>
+            </span>
+            <div class="min-w-0">
+              <dt class="text-lg font-bold leading-tight tabular-nums text-slate-900">{AUTHORITY_COUNT}</dt>
+              <dd class="text-xs font-medium text-slate-600">Authorities</dd>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-start gap-3 rounded-xl px-2 py-1.5 text-left sm:justify-center">
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-emerald-100 bg-emerald-50 text-emerald-600" aria-hidden="true">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+            </span>
+            <div class="min-w-0">
+              <dt class="text-lg font-bold leading-tight tabular-nums text-slate-900">{STATE_COUNT}</dt>
+              <dd class="text-xs font-medium text-slate-600">States &amp; Regions</dd>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-start gap-3 rounded-xl px-2 py-1.5 text-left sm:justify-center">
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-amber-100 bg-amber-50 text-amber-600" aria-hidden="true">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+              </svg>
+            </span>
+            <div class="min-w-0">
+              <dt class="text-lg font-bold leading-tight text-slate-900">100% Free</dt>
+              <dd class="text-xs font-medium text-slate-600">No Sign-up Required</dd>
+            </div>
+          </div>
         </dl>
       </div>
 
@@ -1907,53 +1946,6 @@ const extraSchema = [faqSchema, itemListSchema];
       document.addEventListener('DOMContentLoaded', initHeroSearch);
     } else {
       initHeroSearch();
-    }
-  })();
-</script>
-
-<!-- ══════════════════════ FULL DIRECTORY SEARCH OPENER ══════════════════════ -->
-<!--
-  The magnifier button in the hero row is a real control, so it needs real
-  behaviour rather than a decorative `onclick`. It delegates to `#search-btn`,
-  the header's own trigger: SearchModal already binds its open/close logic,
-  focus trap and scroll lock to that one element, and clicking it reuses all of
-  it — including `lastFocused`, so dismissing the dialog returns focus to this
-  button rather than to nothing.
-
-  Re-implementing the shortcut here with a synthetic Ctrl+K would have been the
-  shorter option and the worse one: a dispatched KeyboardEvent is not
-  `isTrusted`, so any future guard in SearchModal against synthetic input would
-  have silently broken this button first.
-
-  Both paths are guarded. If the header trigger is ever removed the fallback
-  focuses the hero field, which is still a useful action rather than a dead
-  button, and the `input` may not exist either.
--->
-<script>
-  (function () {
-    'use strict';
-
-    function initDirectoryOpener() {
-      var opener = document.getElementById('hero-search-open-directory');
-      if (!opener) return;
-
-      opener.addEventListener('click', function () {
-        var headerTrigger = document.getElementById('search-btn');
-
-        if (headerTrigger) {
-          headerTrigger.click();
-          return;
-        }
-
-        var heroInput = document.getElementById('hero-search-input');
-        if (heroInput) heroInput.focus();
-      });
-    }
-
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initDirectoryOpener);
-    } else {
-      initDirectoryOpener();
     }
   })();
 </script>

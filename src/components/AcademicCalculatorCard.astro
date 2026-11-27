@@ -1,0 +1,96 @@
+---
+import type { AcademicCalculator } from '../data/academicCalculators';
+import CardIcon from './CardIcon.astro';
+import { getAcademicCardTheme } from '../utils/cardTheme';
+
+interface Props {
+  calculator: AcademicCalculator;
+  ctaLabel?: string;
+}
+
+const { calculator, ctaLabel = 'Launch Tool' } = Astro.props;
+
+const href = `/calculator/${calculator.slug}`;
+const theme = getAcademicCardTheme(calculator.toolType, calculator.universityKey);
+
+const TOOL_TYPE_LABELS: Record<string, string> = {
+  cgpa: 'CGPA',
+  sgpa: 'SGPA',
+  'sgpa-to-cgpa': 'SGPA to CGPA',
+  'cgpa-to-percentage': 'Converter',
+  'marks-percentage': 'Percentage',
+  attendance: 'Attendance',
+  percentile: 'Percentile',
+  'negative-marking': 'Negative Marking',
+};
+
+const footerCategory = TOOL_TYPE_LABELS[calculator.toolType] ?? calculator.toolType.toUpperCase();
+---
+
+<article
+  class={`group relative flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-100 ${theme.hoverBorder}`}
+>
+  <div class="flex flex-1 flex-col p-5">
+    <!-- Top Row: Icon + Compact Badge -->
+    <div class="flex items-start justify-between gap-3">
+      <div class="flex min-w-0 items-center gap-2.5">
+        <span
+          class={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border ${theme.iconBg} ${theme.iconText}`}
+        >
+          <CardIcon kind={calculator.toolType} class="h-[18px] w-[18px]" />
+        </span>
+
+        <span
+          class={`inline-flex max-w-full items-center truncate rounded-full border px-2.5 py-0.5 text-xs font-semibold ${theme.badgeBg} ${theme.badgeText}`}
+          title={calculator.badge}
+        >
+          {calculator.badge}
+        </span>
+      </div>
+    </div>
+
+    <!-- Calculator Title -->
+    <h3 class="mt-3.5 min-h-11 text-base font-bold leading-snug text-slate-900">
+      <a
+        href={href}
+        class="stretched-link focus-ring rounded-sm transition-colors group-hover:text-blue-700"
+      >
+        {calculator.name}
+      </a>
+    </h3>
+
+    <!-- Description -->
+    <p class="mt-2 line-clamp-3 text-sm leading-relaxed text-slate-600">
+      {calculator.summary}
+    </p>
+  </div>
+
+  <!-- Card Footer -->
+  <div
+    class={`mt-auto flex items-center justify-between gap-2 border-t px-5 py-3 ${theme.footerBg}`}
+  >
+    <span class={`inline-flex min-w-0 items-center gap-1.5 text-xs font-medium ${theme.footerText}`}>
+      <CardIcon kind={calculator.toolType} class="h-3.5 w-3.5 shrink-0 opacity-75" />
+      <span class="truncate">{footerCategory}</span>
+    </span>
+
+    <span
+      class={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold shadow-2xs transition-colors ${theme.ctaBg}`}
+      aria-hidden="true"
+    >
+      <span>{ctaLabel}</span>
+      <svg
+        class="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M5 12h14" />
+        <path d="m12 5 7 7-7 7" />
+      </svg>
+    </span>
+  </div>
+</article>
