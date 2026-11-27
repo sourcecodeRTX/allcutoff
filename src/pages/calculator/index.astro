@@ -1,6 +1,7 @@
 ---
 import Layout, { SITE_URL } from '../../layouts/Layout.astro';
 import CalculatorCard from '../../components/CalculatorCard.astro';
+import AcademicCalculatorCard from '../../components/AcademicCalculatorCard.astro';
 import { CALCULATORS, CATEGORIES, STATES } from '../../data/calculators';
 import { ACADEMIC_CALCULATORS } from '../../data/academicCalculators';
 
@@ -215,39 +216,30 @@ const faqSchema = {
     </section>
 
     <!-- SECTION: Academic & Grade Tools Bridge -->
-    <section class="mt-16 rounded-2xl border border-indigo-200 bg-indigo-50/50 p-6 sm:p-8">
+    <section class="mt-16 rounded-2xl border border-slate-300/80 bg-slate-100/80 p-6 sm:p-8">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <div class="flex items-center gap-2">
-            <span class="flex h-6 w-6 items-center justify-center rounded-md bg-indigo-600 text-white text-xs">🎓</span>
-            <h2 class="text-lg font-bold text-slate-900 sm:text-xl">Looking for College CGPA &amp; Academic Tools?</h2>
+            <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-indigo-600 text-white text-xs">🎓</span>
+            <h2 class="text-lg font-bold text-slate-900 sm:text-xl">All College CGPA &amp; Academic Tools ({ACADEMIC_CALCULATORS.length})</h2>
           </div>
-          <p class="mt-1.5 text-xs sm:text-sm text-slate-600 max-w-2xl">
-            In addition to entrance cutoff calculators, All Cut Off provides {ACADEMIC_CALCULATORS.length} specialized university GPA tools, percentage converters, attendance planners, and percentile predictors.
+          <p class="mt-1.5 text-xs sm:text-sm text-slate-700 max-w-2xl">
+            In addition to entrance cutoff calculators, explore all {ACADEMIC_CALCULATORS.length} specialized university GPA tools, percentage converters, attendance planners, negative marking analyzers, and percentile predictors.
           </p>
         </div>
         <a
           href="/tools"
-          class="shrink-0 inline-flex items-center justify-center rounded-xl bg-indigo-600 px-4 py-2.5 text-xs font-bold text-white shadow-xs transition-colors hover:bg-indigo-700"
+          class="shrink-0 inline-flex items-center justify-center rounded-full bg-indigo-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm transition-colors hover:bg-indigo-700"
         >
           Explore All Tools Directory &rarr;
         </a>
       </div>
 
-      <div class="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
-        {ACADEMIC_CALCULATORS.slice(0, 6).map((tool) => (
-          <a
-            href={`/calculator/${tool.slug}`}
-            class="surface-card rounded-xl border border-indigo-100 bg-white p-3.5 transition-all hover:border-indigo-300 hover:shadow-xs"
-          >
-            <span class="text-[0.65rem] font-bold uppercase tracking-wider text-indigo-600 font-mono">
-              {tool.badge}
-            </span>
-            <h3 class="mt-1 text-xs font-bold text-slate-900 hover:text-indigo-600 transition-colors">
-              {tool.name}
-            </h3>
-            <p class="mt-1 text-[0.7rem] text-slate-500 line-clamp-1">{tool.summary}</p>
-          </a>
+      <div class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {ACADEMIC_CALCULATORS.map((tool) => (
+          <div class="h-full">
+            <AcademicCalculatorCard calculator={tool} />
+          </div>
         ))}
       </div>
     </section>

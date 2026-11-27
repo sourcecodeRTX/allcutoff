@@ -1,5 +1,6 @@
 ---
 import Layout, { SITE_URL } from '../../layouts/Layout.astro';
+import AcademicCalculatorCard from '../AcademicCalculatorCard.astro';
 import CgpaCalculatorWidget from './CgpaCalculatorWidget.astro';
 import SgpaCalculatorWidget from './SgpaCalculatorWidget.astro';
 import SgpaToCgpaWidget from './SgpaToCgpaWidget.astro';
@@ -308,27 +309,11 @@ const extraSchema = [breadcrumbSchema, webPageSchema, webAppSchema, faqSchema].f
           Explore other calculators designed for college semesters and competitive exams:
         </p>
 
-        <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
           {relatedTools.map((tool) => (
-            <a
-              href={`/calculator/${tool.slug}`}
-              class="surface-card group rounded-xl border border-slate-200 bg-white p-5 transition-all hover:border-blue-400 hover:shadow-md"
-            >
-              <div class="flex items-center justify-between">
-                <span class="rounded-full bg-blue-50 px-2.5 py-0.5 font-mono text-[0.7rem] font-semibold text-blue-700">
-                  {tool.badge}
-                </span>
-                <svg class="h-4 w-4 text-slate-400 group-hover:text-blue-600 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-                </svg>
-              </div>
-              <h3 class="mt-2 text-base font-bold text-slate-900 group-hover:text-blue-700 transition-colors">
-                {tool.name}
-              </h3>
-              <p class="mt-1.5 text-xs text-slate-600 line-clamp-2">
-                {tool.summary}
-              </p>
-            </a>
+            <div class="h-full">
+              <AcademicCalculatorCard calculator={tool} />
+            </div>
           ))}
         </div>
       </section>

@@ -1,12 +1,14 @@
 ---
 import Layout, { SITE_URL, clampDescription, pickDescription } from '../layouts/Layout.astro';
 import CalculatorCard from '../components/CalculatorCard.astro';
+import AcademicCalculatorCard from '../components/AcademicCalculatorCard.astro';
 import HeroCalculator from '../components/HeroCalculator.astro';
 import CgpaCalculatorWidget from '../components/academic/CgpaCalculatorWidget.astro';
 import SgpaCalculatorWidget from '../components/academic/SgpaCalculatorWidget.astro';
 import SgpaToCgpaWidget from '../components/academic/SgpaToCgpaWidget.astro';
 import AttendanceWidget from '../components/academic/AttendanceWidget.astro';
 import { ACADEMIC_YEAR, CALCULATORS, CATEGORIES, STATES } from '../data/calculators';
+import { ACADEMIC_CALCULATORS } from '../data/academicCalculators';
 
 const SITE = SITE_URL;
 const canonical = `${SITE}/`;
@@ -900,6 +902,29 @@ const extraSchema = [faqSchema, itemListSchema];
           </a>
         </div>
       </div>
+
+      <!-- All Academic & GPA Calculator Cards -->
+      <div class="mt-10">
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-widest text-blue-600">All academic calculators</span>
+            <h3 class="mt-1 text-lg font-bold tracking-tight text-slate-900 sm:text-xl">
+              Every CGPA, SGPA, Percentage, Attendance &amp; Rank Calculator ({ACADEMIC_CALCULATORS.length})
+            </h3>
+          </div>
+          <a href="/tools" class="text-xs font-semibold text-blue-700 hover:text-blue-900 hover:underline">
+            Filter all {CALCULATORS.length + ACADEMIC_CALCULATORS.length} tools &rarr;
+          </a>
+        </div>
+
+        <div class="mt-5 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {ACADEMIC_CALCULATORS.map((calc) => (
+            <div class="h-full">
+              <AcademicCalculatorCard calculator={calc} />
+            </div>
+          ))}
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1129,7 +1154,7 @@ const extraSchema = [faqSchema, itemListSchema];
   </section>
 
   <!-- ══════════════════════ DIRECTORY ══════════════════════ -->
-  <section id="calculators" class="scroll-mt-20 py-14 sm:py-20">
+  <section id="calculators" class="scroll-mt-20 border-t border-slate-200 bg-slate-100/80 py-14 sm:py-20">
     <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div class="max-w-3xl">
@@ -1392,8 +1417,10 @@ const extraSchema = [faqSchema, itemListSchema];
               <tr class="align-top">
                 <th scope="row" class="px-4 py-3 font-semibold text-slate-900">{row.exam}</th>
                 <td class="px-4 py-3 font-mono tabular-nums text-slate-700">
-                  {row.max}
-                  <span class="block text-xs font-sans text-slate-500">{row.unit}</span>
+                  <span class="inline-block rounded-md border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-xs font-bold text-emerald-800">
+                    {row.max}
+                  </span>
+                  <span class="mt-1 block text-xs font-sans font-medium text-slate-600">{row.unit}</span>
                 </td>
                 <td class="px-4 py-3 text-slate-600">{row.authority}</td>
                 <td class="px-4 py-3 leading-relaxed text-slate-700">{row.rule}</td>
